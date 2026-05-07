@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Patent Management System</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="app-header__inner">
+        <h1 class="app-title">Patent Management System</h1>
+        <div class="app-actions">
+          <button id="btnNew" class="btn btn-primary" type="button">New Patent</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="app">
+      <section class="panel">
+        <div class="panel__header">
+          <h2 class="panel__title">Search & Filter</h2>
+        </div>
+
+        <div class="grid grid--2">
+          <label class="field">
+            <span class="field__label">Search</span>
+            <input id="q" class="input" type="search" placeholder="Title, application no., assignee, inventor..." />
+          </label>
+
+          <label class="field">
+            <span class="field__label">Status</span>
+            <select id="status" class="input">
+              <option value="">All</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="grid grid--3">
+          <label class="field">
+            <span class="field__label">Sort</span>
+            <select id="sortBy" class="input">
+              <option value="updatedAt_desc">Recently updated</option>
+              <option value="filingDate_desc">Filing date (newest)</option>
+              <option value="filingDate_asc">Filing date (oldest)</option>
+              <option value="title_asc">Title (A-Z)</option>
+            </select>
+          </label>
+
+          <div class="field field--actions">
+            <span class="field__label">Quick Actions</span>
+            <div class="row">
+              <button id="btnExport" class="btn" type="button">Export</button>
+              <button id="btnImport" class="btn" type="button">Import</button>
+              <input id="importFile" type="file" accept="application/json" hidden />
+            </div>
+          </div>
+
+          <div class="field field--actions">
+            <span class="field__label">Data</span>
+            <div class="row">
+              <span id="count" class="muted">0 patents</span>
+              <button id="btnReset" class="btn btn-danger" type="button">Reset</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel__header">
+          <h2 class="panel__title">Patents</h2>
+        </div>
+
+        <div class="table-wrap">
+          <table class="table" aria-label="Patent list">
+            <thead>
+              <tr>
+                <th>Title</th>
+                <th>Application No.</th>
+                <th>Jurisdiction</th>
+                <th>Assignee</th>
+                <th>Inventors</th>
+                <th>Status</th>
+                <th>Filing Date</th>
+                <th>Priority Date</th>
+                <th class="table__actions">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+
+        <div id="emptyState" class="empty-state" hidden>
+          <p>No patents found. Create your first one.</p>
+        </div>
+      </section>
+    </main>
+
+    <div id="modalOverlay" class="modal-overlay" hidden></div>
+    <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+      <div class="modal__header">
+        <h3 id="modalTitle" class="modal__title">New Patent</h3>
+        <button id="btnCloseModal" class="btn btn-ghost" type="button" aria-label="Close">✕</button>
+      </div>
+
+      <form id="form" class="modal__body">
+        <input type="hidden" id="patentId" />
+
+        <div class="grid grid--2">
+          <label class="field">
+            <span class="field__label">Title</span>
+            <input id="title" class="input" type="text" required maxlength="200" />
+          </label>
+          <label class="field">
+            <span class="field__label">Status</span>
+            <select id="formStatus" class="input" required></select>
+          </label>
+        </div>
+
+        <div class="grid grid--2">
+          <label class="field">
+            <span class="field__label">Application No.</span>
+            <input id="appNo" class="input" type="text" maxlength="60" />
+          </label>
+          <label class="field">
+            <span class="field__label">Jurisdiction</span>
+            <input id="jurisdiction" class="input" type="text" maxlength="60" />
+          </label>
+        </div>
+
+        <div class="grid grid--2">
+          <label class="field">
+            <span class="field__label">Assignee</span>
+            <input id="assignee" class="input" type="text" maxlength="120" />
+          </label>
+          <label class="field">
+            <span class="field__label">Inventors (comma separated)</span>
+            <input id="inventors" class="input" type="text" maxlength="200" />
+          </label>
+        </div>
+
+        <div class="grid grid--2">
+          <label class="field">
+            <span class="field__label">Filing Date</span>
+            <input id="filingDate" class="input" type="date" />
+          </label>
+          <label class="field">
+            <span class="field__label">Priority Date</span>
+            <input id="priorityDate" class="input" type="date" />
+          </label>
+        </div>
+
+        <label class="field">
+          <span class="field__label">Notes</span>
+          <textarea id="notes" class="input input--textarea" rows="3" maxlength="2000"></textarea>
+        </label>
+
+        <div id="formError" class="form-error" hidden></div>
+
+        <div class="modal__footer">
+          <button id="btnCancel" class="btn" type="button">Cancel</button>
+          <button class="btn btn-primary" type="submit" id="btnSave">Save</button>
+        </div>
+      </form>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
